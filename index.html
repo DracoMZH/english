@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Открытый или закрытый? Учим читать по-английски</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --ink: #1A2E4A;
+    --paper: #FFFFFF;
+    --grid: #EEF1F5;
+    --margin: #E8A0A0;
+    --yellow: #C98A00;
+    --coral: #D0463A;
+    --teal: #1F7D77;
+    --blue: #1E6FA8;
+    --orange: #C96A1F;
+    --purple: #6A4FB0;
+    --green: #2E8B45;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-left: 16px;
+    border-left: 3px solid var(--margin);
+  }
+
+  h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 28px;
+    margin: 0 0 4px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #4A5A72;
+    margin-bottom: 20px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .tab {
+    padding: 11px 6px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .group-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 9px;
+  }
+  .group-title:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .rule-line {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    background: #F7F9FC;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--grid);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .card-grid.single {
+    grid-template-columns: 1fr;
+  }
+
+  .flip-card {
+    position: relative;
+    border-radius: 14px;
+    padding: 18px 14px 16px;
+    min-height: 100px;
+    background: #fff;
+    border: 2px solid var(--grid);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(43,76,126,0.08);
+    transition: transform 0.15s;
+  }
+
+  .flip-card:active { transform: scale(0.96); }
+
+  .flip-card .tag {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  .flip-card .front {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 21px;
+    padding-top: 6px;
+    color: var(--ink);
+  }
+
+  .flip-card .back {
+    display: none;
+    padding-top: 6px;
+    color: #fff;
+  }
+
+  .flip-card .back .ipa {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 20px;
+  }
+
+  .flip-card .back .hint {
+    font-size: 13.5px;
+    opacity: 0.95;
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  .flip-card.flipped {
+    background: var(--ink);
+  }
+  .flip-card.flipped .front { display: none; }
+  .flip-card.flipped .back { display: block; }
+
+  .note-box {
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 18px;
+    background: #FFF6E0;
+    border: 2px dashed var(--yellow);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .note-box b { display: block; margin-bottom: 4px; font-size: 15px; }
+
+  /* Quiz */
+  .quiz-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .quiz-top .stars { display: flex; align-items: center; gap: 4px; color: var(--yellow); }
+
+  .quiz-word {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 34px 10px;
+    text-align: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 30px;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .quiz-word .small { font-size: 15px; font-family: 'Nunito',sans-serif; font-weight: 700; color: #4A5A72; display:block; margin-bottom:8px; }
+
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+  }
+  .quiz-options.two { grid-template-columns: 1fr 1fr; }
+
+  .opt-btn {
+    padding: 17px 8px;
+    border-radius: 14px;
+    border: none;
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .opt-btn:active { transform: scale(0.96); }
+
+  .feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .feedback.correct { background: #E4F5E1; border: 2px solid var(--green); }
+  .feedback.wrong { background: #FCE4E1; border: 2px solid var(--coral); }
+
+  .next-btn, .restart-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .quiz-done { text-align: center; padding: 30px 0; }
+  .quiz-done .big { font-family:'Baloo 2', sans-serif; font-size: 24px; margin: 10px 0 4px; }
+  .quiz-done .msg { font-size: 13px; opacity: 0.7; margin-bottom: 18px; }
+
+  .streak-msg {
+    text-align: center;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Открытый или закрытый? 🔓🔒</h1>
+  <div class="subtitle">Гласные, согласные и двойные буквы — за один день</div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="vowels">Гласные</button>
+    <button class="tab" data-tab="consonants">Согласные</button>
+    <button class="tab" data-tab="digraphs">Двойные буквы</button>
+    <button class="tab" data-tab="quiz">Проверь себя</button>
+  </div>
+
+  <!-- VOWELS -->
+  <div class="panel active" id="panel-vowels"></div>
+
+  <!-- CONSONANTS -->
+  <div class="panel" id="panel-consonants"></div>
+
+  <!-- DIGRAPHS -->
+  <div class="panel" id="panel-digraphs"></div>
+
+  <!-- QUIZ -->
+  <div class="panel" id="panel-quiz"></div>
+</div>
+
+<script>
+const INK = "var(--ink)";
+
+const VOWELS = [
+  { letter: "Aa", color: "var(--yellow)", open: {word:"cake", ipa:"[eɪ]", hint:"как в алфавите — «эй»"}, closed: {word:"cat", ipa:"[æ]", hint:"коротко — «э»"} },
+  { letter: "Ee", color: "var(--coral)", open: {word:"Peter", ipa:"[iː]", hint:"долгое «и»"}, closed: {word:"pet", ipa:"[e]", hint:"коротко — «э»"} },
+  { letter: "Ii / Yy", color: "var(--teal)", open: {word:"like, my", ipa:"[aɪ]", hint:"как в алфавите — «ай»"}, closed: {word:"big, system", ipa:"[ɪ]", hint:"коротко — «и»"} },
+  { letter: "Oo", color: "var(--blue)", open: {word:"no", ipa:"[oʊ]", hint:"как в алфавите — «оу»"}, closed: {word:"dog", ipa:"[ɒ]", hint:"коротко — «о»"} },
+  { letter: "Uu", color: "var(--orange)", open: {word:"cute", ipa:"[juː]", hint:"как в алфавите — «ю»"}, closed: {word:"bus", ipa:"[ʌ]", hint:"коротко — «а»"} },
+];
+
+const CONSONANTS = [
+  { letter: "Cc", color: "var(--yellow)", rule: "Перед e, i, y читается [s]. Перед a, o, u или согласной — [k].",
+    cards: [ {word:"city", ipa:"[ˈsɪti]", hint:"C перед i → [s]"}, {word:"cat", ipa:"[kæt]", hint:"C перед a → [k]"} ] },
+  { letter: "Gg", color: "var(--blue)", rule: "Перед e, i, y читается [dʒ] («дж»). Перед a, o, u — [g]. Исключения: give, get, girl.",
+    cards: [ {word:"gym", ipa:"[dʒɪm]", hint:"G перед y → [dʒ]"}, {word:"gut", ipa:"[gʌt]", hint:"G перед u → [g]"} ] },
+  { letter: "Xx", color: "var(--teal)", rule: "Обычно читается как сочетание [ks].",
+    cards: [ {word:"box", ipa:"[bɒks]", hint:"x → [ks]"} ] },
+  { letter: "Ss", color: "var(--coral)", rule: "В начале слова и рядом с глухими согласными — [s]. Между гласными или в конце после звонкого звука — [z].",
+    cards: [ {word:"sit", ipa:"[sɪt]", hint:"в начале слова → [s]"}, {word:"dogs, rise", ipa:"[z]", hint:"после звонкого / между гласными → [z]"} ] },
+];
+
+const DIGRAPHS = [
+  { letters: "ee", color: "var(--yellow)", sound: "[iː]", desc: "долгое «и»", word: "tree, see, green" },
+  { letters: "oo", color: "var(--blue)", sound: "[uː] / [ʊ]", desc: "долгое «у» (moon) или короткое (book)", word: "moon, book" },
+  { letters: "ea", color: "var(--teal)", sound: "[iː]", desc: "долгое «и»", word: "tea, read, sea" },
+  { letters: "ai", color: "var(--coral)", sound: "[eɪ]", desc: "«эй»", word: "rain, wait" },
+  { letters: "oa", color: "var(--orange)", sound: "[oʊ]", desc: "«оу»", word: "boat, coat" },
+  { letters: "ay", color: "var(--purple)", sound: "[eɪ]", desc: "«эй» (в конце слова)", word: "day, play" },
+];
+
+// ---- Render Vowels ----
+function renderVowels() {
+  const el = document.getElementById('panel-vowels');
+  let html = "";
+  VOWELS.forEach((p, idx) => {
+    html += `<div class="group-title"><span class="badge" style="background:${p.color}">${p.letter[0]}</span>${p.letter}</div>`;
+    html += `<div class="card-grid">`;
+    html += flipCardHTML(`v${idx}o`, "открытый", p.color, p.open.word, p.open.ipa, p.open.hint);
+    html += flipCardHTML(`v${idx}c`, "закрытый", p.color, p.closed.word, p.closed.ipa, p.closed.hint);
+    html += `</div>`;
+  });
+  html += `<div class="note-box"><b>⚠️ Хитрые слова-исключения</b>give [gɪv], get [get], girl [gɜːl] — просто запомнить, правилу не подчиняются.</div>`;
+  el.innerHTML = html;
+}
+
+function flipCardHTML(id, tag, color, word, ipa, hint) {
+  return `<div class="flip-card" id="${id}" onclick="toggleFlip('${id}')">
+    <span class="tag" style="background:${color}">${tag}</span>
+    <div class="front">${word}</div>
+    <div class="back"><div class="ipa">${ipa}</div><div class="hint">${hint}</div></div>
+  </div>`;
+}
+
+function toggleFlip(id) {
+  document.getElementById(id).classList.toggle('flipped');
+}
+
+// ---- Render Consonants ----
+function renderConsonants() {
+  const el = document.getElementById('panel-consonants');
+  let html = "";
+  CONSONANTS.forEach((c, idx) => {
+    html += `<div class="group-title"><span class="badge" style="background:${c.color}">${c.letter[0]}</span>${c.letter}</div>`;
+    html += `<div class="rule-line">${c.rule}</div>`;
+    html += `<div class="card-grid ${c.cards.length === 1 ? 'single' : ''}">`;
+    c.cards.forEach((card, j) => {
+      html += flipCardHTML(`c${idx}${j}`, c.letter, c.color, card.word, card.ipa, card.hint);
+    });
+    html += `</div>`;
+  });
+  el.innerHTML = html;
+}
+
+// ---- Render Digraphs ----
+function renderDigraphs() {
+  const el = document.getElementById('panel-digraphs');
+  let html = `<div class="rule-line">Иногда две гласные буквы стоят рядом и читаются как <b>один</b> звук — обычно долгий. Первая буква «говорит», вторая молчит.</div>`;
+  html += `<div class="card-grid">`;
+  DIGRAPHS.forEach((d, idx) => {
+    html += flipCardHTML(`d${idx}`, d.letters, d.color, d.letters, d.sound, `${d.desc} — ${d.word}`);
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+// ---- Quiz ----
+const QUIZ_BANK = [
+  // vowels: open/closed
+  ...["cake:open","cat:closed","Peter:open","pet:closed","like:open","big:closed","no:open","dog:closed","cute:open","bus:closed",
+      "name:open","we:open","five:open","go:open","use:open","map:closed","red:closed","six:closed","hot:closed","cup:closed"]
+    .map(s => { const [w,t]=s.split(":"); return {
+      kind:"vowel", word:w,
+      options:[{label:"Открытый",correct:t==="open"},{label:"Закрытый",correct:t==="closed"}],
+      explain: t==="open" ? "Слово оканчивается на гласную — слог открытый." : "Слово оканчивается на согласную — слог закрытый."
+    };}),
+  // consonants
+  { kind:"cons", word:"city", options:[{label:"[s]",correct:true},{label:"[k]",correct:false}], explain:"C перед i читается [s]." },
+  { kind:"cons", word:"cat", options:[{label:"[k]",correct:true},{label:"[s]",correct:false}], explain:"C перед a читается [k]." },
+  { kind:"cons", word:"gym", options:[{label:"[dʒ]",correct:true},{label:"[g]",correct:false}], explain:"G перед y читается [dʒ]." },
+  { kind:"cons", word:"gut", options:[{label:"[g]",correct:true},{label:"[dʒ]",correct:false}], explain:"G перед u читается [g]." },
+  { kind:"cons", word:"sit", options:[{label:"[s]",correct:true},{label:"[z]",correct:false}], explain:"S в начале слова читается [s]." },
+  { kind:"cons", word:"rise", options:[{label:"[z]",correct:true},{label:"[s]",correct:false}], explain:"S между гласными читается [z]." },
+  // digraphs
+  { kind:"digr", word:"tree (ee)", options:[{label:"[iː] — долгое «и»",correct:true},{label:"[e] — коротко",correct:false}], explain:"ee читается как долгое [iː]." },
+  { kind:"digr", word:"rain (ai)", options:[{label:"[eɪ] — «эй»",correct:true},{label:"[æ] — «э»",correct:false}], explain:"ai читается как [eɪ]." },
+  { kind:"digr", word:"boat (oa)", options:[{label:"[oʊ] — «оу»",correct:true},{label:"[ɒ] — «о»",correct:false}], explain:"oa читается как [oʊ]." },
+  { kind:"digr", word:"day (ay)", options:[{label:"[eɪ] — «эй»",correct:true},{label:"[æ] — «э»",correct:false}], explain:"ay читается как [eɪ]." },
+  { kind:"digr", word:"sea (ea)", options:[{label:"[iː] — долгое «и»",correct:true},{label:"[eɪ] — «эй»",correct:false}], explain:"ea читается как долгое [iː]." },
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let quizOrder = shuffle(QUIZ_BANK);
+let quizIndex = 0;
+let quizScore = 0;
+let quizStreak = 0;
+let quizAnswered = false;
+
+function renderQuiz() {
+  const el = document.getElementById('panel-quiz');
+  if (quizIndex >= quizOrder.length) {
+    el.innerHTML = `<div class="quiz-done">
+      <div style="font-size:36px;">✨</div>
+      <div class="big">Готово! ${quizScore} из ${quizOrder.length}</div>
+      <div class="msg">${quizScore === quizOrder.length ? "Все правильно! Тема усвоена на отлично 🎉" : "Хороший результат! Пройди ещё раз для закрепления."}</div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 Ещё раз</button>
+    </div>`;
+    return;
+  }
+
+  const q = quizOrder[quizIndex];
+  let html = `<div class="quiz-top"><span>Вопрос ${quizIndex+1} из ${quizOrder.length}</span><span class="stars">⭐ ${quizScore}</span></div>`;
+  html += `<div class="quiz-word"><span class="small">${q.kind === 'vowel' ? 'Открытый или закрытый слог?' : 'Как читается выделенная часть?'}</span>${q.word}</div>`;
+
+  if (!quizAnswered) {
+    html += `<div class="quiz-options ${q.options.length===2 ? 'two' : ''}">`;
+    q.options.forEach((opt, i) => {
+      const colors = ["var(--teal)","var(--coral)","var(--blue)","var(--orange)"];
+      html += `<button class="opt-btn" style="background:${colors[i%colors.length]}" onclick="answerQuiz(${i})">${opt.label}</button>`;
+    });
+    html += `</div>`;
+    if (quizStreak >= 3) html += `<div class="streak-msg">🔥 ${quizStreak} правильных подряд!</div>`;
+  } else {
+    const chosen = q.options[q.chosenIndex];
+    html += `<div class="feedback ${chosen.correct ? 'correct' : 'wrong'}">${chosen.correct ? '✅ Верно!' : '❌ ' + q.explain}</div>`;
+    if (chosen.correct) html += `<div class="feedback correct" style="margin-top:-8px;">💡 ${q.explain}</div>`;
+    html += `<button class="next-btn" onclick="nextQuiz()">Дальше →</button>`;
+  }
+  el.innerHTML = html;
+}
+
+function answerQuiz(i) {
+  if (quizAnswered) return;
+  const q = quizOrder[quizIndex];
+  q.chosenIndex = i;
+  quizAnswered = true;
+  if (q.options[i].correct) { quizScore++; quizStreak++; } else { quizStreak = 0; }
+  renderQuiz();
+}
+
+function nextQuiz() {
+  quizIndex++;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+function restartQuiz() {
+  quizOrder = shuffle(QUIZ_BANK);
+  quizIndex = 0;
+  quizScore = 0;
+  quizStreak = 0;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+// ---- Tabs ----
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ---- Init ----
+renderVowels();
+renderConsonants();
+renderDigraphs();
+renderQuiz();
+</script>
+</body>
+</html>
